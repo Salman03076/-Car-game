@@ -1,0 +1,24 @@
+{
+  "name": "bike-game",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.js && npx @tailwindcss/cli -i ./src/css/style.css -o ./public/css/style.css",
+    "dev": "node build.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "animejs": "^4.3.6",
+    "tailwindcss": "^4.2.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "esbuild-plugin-copy": "^2.1.1"
+  }
+}

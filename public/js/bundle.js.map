@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/ts/main.ts"],
+  "sourcesContent": ["console.log(\"Setup Ready!\");\r\nconst bg=document.querySelector(\"#Bg\") as HTMLImageElement;\r\n// bg.src=\"assets/shared image (1).jpg\";\r\n"],
+  "mappings": ";;;;;;;;AAAA;AAAA;AAAA,cAAQ,IAAI,cAAc;AAC1B,UAAM,KAAG,SAAS,cAAc,KAAK;AAAA;AAAA;",
+  "names": []
+}
