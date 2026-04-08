@@ -1,5 +1,5 @@
-const esbuild = require("esbuild");
-const { copy } = require("esbuild-plugin-copy");
+import * as esbuild from "esbuild";
+import { copy } from "esbuild-plugin-copy";
 
 const isWatch = process.argv.includes("--watch");
 
@@ -17,11 +17,11 @@ const config = {
       assets: [
         {
           from: ["./src/index.html"],
-          to: ["../"]
+          to: ["./public"]
         },
         {
-          from: ["./src/assets/*"],
-          to: ["../assets/"]
+          from: ["./src/assets/**/*"],
+          to: ["./public/assets"]
         }
       ]
     })
