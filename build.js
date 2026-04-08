@@ -17,11 +17,11 @@ const config = {
       assets: [
         {
           from: ["./src/index.html"],
-          to: ["./public"]
+          to: ["../"]
         },
         {
           from: ["./src/assets/**/*"],
-          to: ["./public/assets"]
+          to: ["../assets"]
         }
       ]
     })
