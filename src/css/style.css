@@ -1,0 +1,131 @@
+@tailwindcss base;
+@tailwindcss component;
+@tailwindcss utility;
+@import "tailwindcss";
+@source "../**/*.{html,js,ts}";
+
+
+
+
+@layer components {
+    * {
+        box-sizing: border-box;
+        padding: 0px;
+        margin: 0px;
+    }
+
+    #Body {
+        @apply flex justify-center bg-black;
+    }
+
+    .road {
+        width: 500px;
+        height: 820px;
+    }
+
+    #BodyofGame {
+        /* @apply border-2 border-solid border-gray-400 h-507Px w-300px overflow-hidden; */
+        /* border: 5px solid rgb(136, 125, 125); */
+        /* overflow: auto; */
+        /* overflow: 
+        hidden; */
+
+
+        position: absolute;
+        height: 835px;
+        overflow: hidden;
+        margin-top: 3px;
+        border: 4px solid #6f6c66;
+
+        /* width: 500px;   
+     height: 858px; */
+    }
+
+
+
+
+
+    #endgame {
+        border: 5px solid white;
+        color: white;
+        display: flex;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        height: 339px;
+        border: 5px solid #5a3d8d;
+        width: 385px;
+        margin: 312px;
+        margin-top: 97px;
+        border-radius: 43px;
+        position: relative;
+        left: -245px;
+
+    }
+
+
+    #Bg2 {
+        @apply relative;
+        top: -1600px;
+    }
+
+    #Bg3 {
+        @apply relative;
+        top: -1600px;
+    }
+
+
+    #usercar {
+        @apply relative;
+        width: 40px;
+        bottom: -728px;
+        left: 201px;
+        overflow: hidden;
+    }
+
+    #carare {
+        position: absolute;
+        height: 847px;
+        border: 5px solid;
+        width: 521px;
+
+    }
+
+    #Bg1 {
+        @apply relative;
+        top: -1600px;
+    }
+
+    #PLAY {
+        display: none;
+        display: block;
+        position: relative;
+        bottom: 300px;
+        background-color: white;
+        border: 2px solid #e30707;
+        left: 183px;
+        width: 146px;
+        border-radius: 15px;
+        background: black;
+        color: wheat;
+
+    }
+
+    #Enemycar1 {
+        height: 83px;
+        position: relative;
+        bottom: 800px;
+        left: 125px;
+        transform: rotate(180deg);
+
+    }
+
+}
+
+@theme {
+    --height-507Px: 482px;
+    --width-300px: 300px;
+    --top-500Px: -500px;
+    --top-1017px: -1017px;
+    --top-1021px: -1021px;
+}
