@@ -62,7 +62,11 @@
         left: -245px;
 
     }
-
+    
+    #Bg1 {
+        @apply relative;
+        top: -1600px;
+    }
 
     #Bg2 {
         @apply relative;
@@ -73,29 +77,26 @@
         @apply relative;
         top: -1600px;
     }
-
+    
 
     #usercar {
         @apply relative;
         width: 40px;
-        bottom: -728px;
+        /* top: ; */
+        bottom: 1720px;
         left: 201px;
         overflow: hidden;
     }
 
     #carare {
         position: absolute;
-        margin-top: 133px;
+        margin-top: 185px;
         height: 847px;
-        border: 5px solid;
+        /* border: 5px solid; */
         width: 521px;
 
     }
 
-    #Bg1 {
-        @apply relative;
-        top: -1600px;
-    }
 
     #PLAY {
         display: none;
@@ -115,7 +116,7 @@
     #Enemycar1 {
         height: 83px;
         position: relative;
-        bottom: 800px;
+        top: -2760px;
         left: 125px;
         transform: rotate(180deg);
 

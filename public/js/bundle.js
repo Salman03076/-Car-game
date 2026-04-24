@@ -1,4 +1,3 @@
-"use strict";
 (() => {
   // node_modules/animejs/dist/modules/core/consts.js
   var isBrowser = typeof window !== "undefined";
@@ -2451,8 +2450,11 @@
   var bg3 = document.querySelector("#Bg3");
   var car = document.querySelector("#usercar");
   var endgame = document.querySelector("#endgame");
-  var enemy = document.querySelector("#Enemycar1");
+  var bodyofgame = document.querySelector("#BodyofGame");
   var PLAY = document.querySelector("#PLAY");
+  var enemy = document.createElement("img");
+  enemy.id = "Enemycar1";
+  bodyofgame.appendChild(enemy);
   var carasset = [
     "assets/14.png",
     "assets/13.png",
@@ -2460,25 +2462,71 @@
     "assets/15.png",
     "assets/17.png"
   ];
-  for (let carnum = 0; carnum <= carasset.length; carnum++) {
+  var enemyposition = [
+    "125px",
+    "193px",
+    "276px",
+    "350px"
+  ];
+  for (let carnum = 0; carnum < carasset.length; carnum++) {
     let carlink = carasset[carnum];
     enemy.src = carlink;
   }
-  var Enemycar1 = animate(enemy, {
-    bottom: -642,
-    duration: 4e3,
+  var resetEnemyCarPosition = () => {
+    enemy.style.top = "-2760px";
+    const randomposition = Math.floor(Math.random() * enemyposition.length);
+    const randomValue = enemyposition[randomposition];
+    enemy.style.left = randomValue;
+    console.log(randomValue);
+    Enemycar1?.cancel();
+  };
+  resetEnemyCarPosition();
+  var background1 = animate(bg1, {
+    top: 0,
+    duration: 5e3,
     ease: linear(0, "1 25%"),
     loop: true,
     onComplete: () => {
-      bg1.style.bottom = "100px";
+      bg1.style.top = "-1600px";
     }
   });
-  var isGameStopped = false;
+  var background2 = animate(bg2, {
+    top: 0,
+    duration: 5e3,
+    ease: linear(0, "1 25%"),
+    loop: true,
+    onComplete: () => {
+      bg2.style.top = "-800px";
+    }
+  });
+  var background3 = animate(bg3, {
+    top: 0,
+    duration: 5e3,
+    ease: linear(0, "1 25%"),
+    loop: true,
+    onComplete: () => {
+    }
+  });
+  var Enemycar1;
+  var startEnemyCarAniamtion = () => {
+    return animate(enemy, {
+      top: -1650,
+      duration: 5e3,
+      ease: linear(0, "1 25%"),
+      onComplete: () => {
+        resetEnemyCarPosition();
+        Enemycar1 = startEnemyCarAniamtion();
+      }
+    });
+  };
+  Enemycar1 = startEnemyCarAniamtion();
+  var isGameStopped = true;
   function stopbackgroun() {
     background1.pause();
     background2.pause();
     background3.pause();
-    isGameStopped = true;
+    Enemycar1.pause();
+    isGameStopped = false;
   }
   function hitcarsomething() {
     stopbackgroun();
@@ -2488,82 +2536,86 @@
     PLAY.style.display = "block";
   }
   function resetgame() {
-    background1.play();
-    background2.play();
-    background3.play();
+    resetEnemyCarPosition();
+    Enemycar1.cancel();
     endgame.style.display = "none";
     PLAY.style.display = "none";
     car.style.left = "201px";
-    car.style.bottom = " -728px";
-    enemy.style.bottom = "600px";
-    isGameStopped = false;
+    car.style.bottom = "1720px";
+    enemy.style.top = "-2760px";
+    isGameStopped = true;
+    background1.play();
+    background2.play();
+    background3.play();
+    Enemycar1.play();
   }
   PLAY.addEventListener("click", () => {
     resetgame();
   });
   document.addEventListener("keydown", function(event) {
-    if (isGameStopped === true) {
+    if (!isGameStopped.valueOf === false) {
       if (event.code === "Enter") {
         resetgame();
-        setInterval(() => {
-          Enemycar1.play();
-        }, 2e3);
         console.log("Enter");
       }
     }
-    if (event.key === "ArrowLeft") {
-      let carValue = getComputedStyle(car).left;
-      const currentvalue = Number(carValue.substring(0, carValue.length - 2));
-      let finalValue = currentvalue - 5;
-      car.style.left = `${finalValue}px`;
-      console.log("Move Right", currentvalue);
-      if (finalValue === 86) {
-        car.style.left = `${currentvalue}px`;
-        hitcarsomething();
-        console.log(finalValue);
+    if (isGameStopped === true) {
+      let checkCollision = function() {
+        const c = car.getBoundingClientRect();
+        const e = enemy.getBoundingClientRect();
+        if (c.left < e.right && c.right > e.left && c.top < e.bottom && c.bottom > e.top) {
+          stopbackgroun();
+          hitcarsomething();
+          event.preventDefault();
+          isGameStopped = false;
+        }
+        ;
+      };
+      if (event.key === "ArrowLeft") {
+        let carValue = getComputedStyle(car).left;
+        const currentvalue = Number(carValue.substring(0, carValue.length - 2));
+        let finalValue = currentvalue - 5;
+        car.style.left = `${finalValue}px`;
+        console.log("Move Right", currentvalue);
+        if (finalValue === 86) {
+          car.style.left = `${currentvalue}px`;
+          hitcarsomething();
+          console.log(finalValue);
+        }
       }
-    }
-    if (event.key === "ArrowRight") {
-      let carValue = getComputedStyle(car).left;
-      const currentvalue = Number(carValue.substring(0, carValue.length - 2));
-      let finalValue = currentvalue + 5;
-      car.style.left = `${finalValue}px`;
-      console.log("Move left", currentvalue);
-      if (finalValue == 396) {
-        car.style.left = `${currentvalue}px`;
-        hitcarsomething();
-        stopbackgroun();
-        console.log(finalValue);
+      if (event.key === "ArrowRight") {
+        let carValue = getComputedStyle(car).left;
+        const currentvalue = Number(carValue.substring(0, carValue.length - 2));
+        let finalValue = currentvalue + 5;
+        car.style.left = `${finalValue}px`;
+        console.log("Move left", currentvalue);
+        if (finalValue == 396) {
+          car.style.left = `${currentvalue}px`;
+          hitcarsomething();
+          stopbackgroun();
+          console.log(finalValue);
+        }
       }
-    }
-    if (event.key === "ArrowUp") {
-      let carValue = getComputedStyle(car).bottom;
-      const currentvalue = Number(carValue.substring(0, carValue.length - 2));
-      let finalValue = currentvalue + 5;
-      car.style.bottom = `${finalValue}px`;
-      console.log("Speed Up", currentvalue);
-    }
-    if (event.key === "ArrowDown") {
-      let carValue = getComputedStyle(car).bottom;
-      const currentvalue = Number(carValue.substring(0, carValue.length - 2));
-      let finalValue = currentvalue - 5;
-      car.style.bottom = `${finalValue}px`;
-      console.log("Slow Down", currentvalue);
+      if (event.key === "ArrowUp") {
+        let carValue = getComputedStyle(car).bottom;
+        const currentvalue = Number(carValue.substring(0, carValue.length - 2));
+        let finalValue = currentvalue + 5;
+        car.style.bottom = `${finalValue}px`;
+        console.log("Speed Up", currentvalue);
+      }
+      if (event.key === "ArrowDown") {
+        let carValue = getComputedStyle(car).bottom;
+        const currentvalue = Number(carValue.substring(0, carValue.length - 2));
+        let finalValue = currentvalue - 5;
+        car.style.bottom = `${finalValue}px`;
+        console.log("Slow Down", currentvalue);
+      }
+      ;
+      setInterval(() => {
+        checkCollision();
+      }, 10);
     }
   });
-  function checkCollision() {
-    const c = car.getBoundingClientRect();
-    const e = enemy.getBoundingClientRect();
-    if (c.left < e.right && c.right > e.left && c.top < e.bottom && c.bottom > e.top) {
-      stopbackgroun();
-      hitcarsomething();
-      Enemycar1.pause();
-    }
-    ;
-  }
-  setInterval(() => {
-    checkCollision();
-  }, 50);
 })();
 /*! Bundled license information:
 
