@@ -10,6 +10,31 @@ const endgame = document.querySelector("#endgame") as HTMLDivElement;
 const enemy = document.querySelector("#Enemycar1") as HTMLImageElement;
 const PLAY = document.querySelector("#PLAY") as HTMLButtonElement;
 
+
+const carasset: string[] = [
+    "assets/14.png",
+    "assets/13.png",
+    "assets/16.png",
+    "assets/15.png",
+    "assets/17.png",
+
+]
+
+const enemyposition: string[] = [];
+
+
+for (let carnum = 0; carnum <= carasset.length; carnum++) {
+    let carlink = carasset[carnum];
+    enemy.src = carlink as string;
+}
+
+
+
+
+
+
+
+
 // background animation 
 const background1 = animate(bg1, {
     top: 0,
@@ -39,6 +64,7 @@ const background3 = animate(bg3, {
     ease: linear(0, '1 25%'),
     loop: true,
     onComplete: () => {
+        bg3.style.top = "-1600px";
     }
 });
 
@@ -47,9 +73,9 @@ const Enemycar1 = animate(enemy, {
     bottom: -642,
     duration: 4000,
     ease: linear(0, '1 25%'),
-    // loop: true,
+    loop: true,
     onComplete: () => {
-        bg1.style.bottom = "600px"
+        bg1.style.bottom = "100px"
     }
 });
 

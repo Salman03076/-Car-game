@@ -2453,39 +2453,24 @@
   var endgame = document.querySelector("#endgame");
   var enemy = document.querySelector("#Enemycar1");
   var PLAY = document.querySelector("#PLAY");
-  var background1 = animate(bg1, {
-    top: 0,
-    duration: 5e3,
-    ease: linear(0, "1 25%"),
-    loop: true,
-    onComplete: () => {
-      bg1.style.top = "-1600px";
-    }
-  });
-  var background2 = animate(bg2, {
-    top: 0,
-    duration: 5e3,
-    ease: linear(0, "1 25%"),
-    loop: true,
-    onComplete: () => {
-      bg2.style.top = "-1600px";
-    }
-  });
-  var background3 = animate(bg3, {
-    top: 0,
-    duration: 5e3,
-    ease: linear(0, "1 25%"),
-    loop: true,
-    onComplete: () => {
-    }
-  });
+  var carasset = [
+    "assets/14.png",
+    "assets/13.png",
+    "assets/16.png",
+    "assets/15.png",
+    "assets/17.png"
+  ];
+  for (let carnum = 0; carnum <= carasset.length; carnum++) {
+    let carlink = carasset[carnum];
+    enemy.src = carlink;
+  }
   var Enemycar1 = animate(enemy, {
     bottom: -642,
     duration: 4e3,
     ease: linear(0, "1 25%"),
-    // loop: true,
+    loop: true,
     onComplete: () => {
-      bg1.style.bottom = "600px";
+      bg1.style.bottom = "100px";
     }
   });
   var isGameStopped = false;
