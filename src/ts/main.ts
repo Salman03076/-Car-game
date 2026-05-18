@@ -33,14 +33,22 @@ const enemyposition: string[] = [
     "350px"
 ];
 
+// const enemyposition2: object = {
+//     lane1: { top: 125, left: 10 },
+//     lane2: 193,
+//     lane3: 276,
+//     lane4: 350
+// };
 
-for (let carnum = 0; carnum < carasset.length; carnum++) {
-    let carlink = carasset[carnum];
-    enemy.src = carlink as string;
-}
+
+// for (let carnum = 0; carnum < carasset.length; carnum++) {
+//     let carlink = carasset?.[carnum];
+//     car?.[carlink];
+//     // enemy.src = carlink as string;
+// }
 
 
-
+//
 
 
 const resetEnemyCarPosition = () => {
@@ -48,11 +56,18 @@ const resetEnemyCarPosition = () => {
     enemy.style.top = "-2760px";
     const randomposition = Math.floor(Math.random() * enemyposition.length);
     const randomValue = enemyposition[randomposition];
-
     enemy.style.left = randomValue as string;
     console.log(randomValue)
     Enemycar1?.cancel();
+
+
+    const randomcarasset = Math.floor(Math.random() * carasset.length);
+    const currentasset = carasset[randomcarasset];
+    enemy.src = currentasset as string;
+    console.log(currentasset);
+    Enemycar1?.cancel();
 };
+
 resetEnemyCarPosition();
 
 
@@ -64,7 +79,7 @@ const background1 = animate(bg1, {
     ease: linear(0, '1 25%'),
     loop: true,
     onComplete: () => {
-        bg1.style.top = "-1600px"
+        bg1.style.top = "-1610px"
     }
 });
 
@@ -75,7 +90,7 @@ const background2 = animate(bg2, {
     ease: linear(0, '1 25%'),
     loop: true,
     onComplete: () => {
-        bg2.style.top = "-800px"
+        bg2.style.top = "-1600px"
     }
 });
 
@@ -86,16 +101,17 @@ const background3 = animate(bg3, {
     ease: linear(0, '1 25%'),
     loop: true,
     onComplete: () => {
-        // bg3.style.top = "-1600px";
+        bg3.style.top = "-800px";
     }
 });
+
 
 let Enemycar1;
 
 const startEnemyCarAniamtion = () => {
     return animate(enemy, {
         top: -1650,
-        duration: 5000,
+        duration: 5500,
         ease: linear(0, '1 25%'),
         onComplete: () => {
             resetEnemyCarPosition();
@@ -103,6 +119,7 @@ const startEnemyCarAniamtion = () => {
         }
     });
 };
+
 
 Enemycar1 = startEnemyCarAniamtion();
 
@@ -117,7 +134,6 @@ function stopbackgroun() {
     background2.pause();
     background3.pause();
     Enemycar1.pause();
-
     isGameStopped = false;
 }
 
@@ -126,6 +142,7 @@ function stopbackgroun() {
 // enemy car touch use car it work some task
 function hitcarsomething() {
     stopbackgroun();
+    //resetEnemyCarPosition();
     console.info("OVERE GAME");
     endgame.style.display = "block";
     endgame.style.display = "flex";
@@ -148,9 +165,10 @@ function resetgame() {
     Enemycar1.play();
 }
 
+
 PLAY.addEventListener("click", () => {
-    
     resetgame();
+    hitcarsomething();
 })
 
 // All keyboard Envent
@@ -160,6 +178,7 @@ document.addEventListener("keydown", function (event) {
     if (!isGameStopped.valueOf === false) {
         if (event.code === "Enter") {
             resetgame();
+            hitcarsomething();
             console.log("Enter");
         }
 

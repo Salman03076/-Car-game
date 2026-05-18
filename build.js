@@ -21,11 +21,11 @@ const config = {
         },
         {
           from: ["./src/assets/**/*"],
-          to: ["../assets"]
-        }
-      ]
-    })
-  ]
+          to: ["../assets"],
+        },
+      ],
+    }),
+  ],
 };
 
 async function build() {

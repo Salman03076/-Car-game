@@ -212,7 +212,7 @@
     position: absolute;
     height: 835px;
     overflow: hidden;
-    margin-top: 133px;
+    margin-top: 13px;
     border: 4px solid #6f6c66;
   }
   #endgame {
@@ -226,7 +226,7 @@
     border: 5px solid #5a3d8d;
     width: 385px;
     margin: 312px;
-    margin-top: 97px;
+    margin-top: 6px;
     border-radius: 43px;
     position: relative;
     left: -245px;
@@ -253,7 +253,7 @@
   #carare {
     position: absolute;
     margin-top: 185px;
-    height: 847px;
+    height: 647px;
     width: 521px;
   }
   #PLAY {

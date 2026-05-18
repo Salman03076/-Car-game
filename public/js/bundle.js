@@ -2469,8 +2469,8 @@
     "350px"
   ];
   for (let carnum = 0; carnum < carasset.length; carnum++) {
-    let carlink = carasset[carnum];
-    enemy.src = carlink;
+    let carlink = carasset?.[carnum];
+    car?.[carlink];
   }
   var resetEnemyCarPosition = () => {
     enemy.style.top = "-2760px";
@@ -2478,6 +2478,11 @@
     const randomValue = enemyposition[randomposition];
     enemy.style.left = randomValue;
     console.log(randomValue);
+    Enemycar1?.cancel();
+    const randomcarasset = Math.floor(Math.random() * carasset.length);
+    const currentasset = carasset[randomcarasset];
+    enemy.src = currentasset;
+    console.log(currentasset);
     Enemycar1?.cancel();
   };
   resetEnemyCarPosition();
@@ -2487,7 +2492,7 @@
     ease: linear(0, "1 25%"),
     loop: true,
     onComplete: () => {
-      bg1.style.top = "-1600px";
+      bg1.style.top = "-1610px";
     }
   });
   var background2 = animate(bg2, {
@@ -2496,7 +2501,7 @@
     ease: linear(0, "1 25%"),
     loop: true,
     onComplete: () => {
-      bg2.style.top = "-800px";
+      bg2.style.top = "-1600px";
     }
   });
   var background3 = animate(bg3, {
@@ -2505,13 +2510,14 @@
     ease: linear(0, "1 25%"),
     loop: true,
     onComplete: () => {
+      bg3.style.top = "-800px";
     }
   });
   var Enemycar1;
   var startEnemyCarAniamtion = () => {
     return animate(enemy, {
       top: -1650,
-      duration: 5e3,
+      duration: 5500,
       ease: linear(0, "1 25%"),
       onComplete: () => {
         resetEnemyCarPosition();
@@ -2550,12 +2556,14 @@
     Enemycar1.play();
   }
   PLAY.addEventListener("click", () => {
+    hitcarsomething();
     resetgame();
   });
   document.addEventListener("keydown", function(event) {
     if (!isGameStopped.valueOf === false) {
       if (event.code === "Enter") {
         resetgame();
+        hitcarsomething();
         console.log("Enter");
       }
     }
