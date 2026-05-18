@@ -2468,10 +2468,6 @@
     "276px",
     "350px"
   ];
-  for (let carnum = 0; carnum < carasset.length; carnum++) {
-    let carlink = carasset?.[carnum];
-    car?.[carlink];
-  }
   var resetEnemyCarPosition = () => {
     enemy.style.top = "-2760px";
     const randomposition = Math.floor(Math.random() * enemyposition.length);
@@ -2556,8 +2552,8 @@
     Enemycar1.play();
   }
   PLAY.addEventListener("click", () => {
-    hitcarsomething();
     resetgame();
+    hitcarsomething();
   });
   document.addEventListener("keydown", function(event) {
     if (!isGameStopped.valueOf === false) {

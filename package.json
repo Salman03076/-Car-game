@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "node build.js && npx @tailwindcss/cli -i ./src/css/style.css -o ./public/css/style.css",
+    "build": "node build.js && npx @tailwindcss/cli -i ./src/css/style.css -o ./docs/css/style.css",
     "dev": "node build.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

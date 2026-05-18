@@ -6,7 +6,7 @@ const isWatch = process.argv.includes("--watch");
 const config = {
   entryPoints: ["src/ts/main.ts"],
   bundle: true,
-  outfile: "public/js/bundle.js",
+  outfile: "docs/js/bundle.js",
   sourcemap: true,
   minify: false,
   target: ["es2022"],
@@ -16,11 +16,11 @@ const config = {
     copy({
       assets: [
         {
-          from: ["./src/index.html"],
+          from: ["./docs/index.html"],
           to: ["../"]
         },
         {
-          from: ["./src/assets/**/*"],
+          from: ["./docs/assets/**/*"],
           to: ["../assets"],
         },
       ],
