@@ -2553,13 +2553,11 @@
   }
   PLAY.addEventListener("click", () => {
     resetgame();
-    hitcarsomething();
   });
   document.addEventListener("keydown", function(event) {
     if (!isGameStopped.valueOf === false) {
       if (event.code === "Enter") {
         resetgame();
-        hitcarsomething();
         console.log("Enter");
       }
     }
